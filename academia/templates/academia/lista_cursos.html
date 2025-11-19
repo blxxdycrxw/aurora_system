@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista de Cursos</title>
+</head>
+<body>
+    <h1>Lista de Cursos</h1>
+
+    <a href="/cursos/novo/">Criar Novo Curso</a>
+    <br><br>
+
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Código</th>
+                <th>Duração (meses)</th>
+                <th>Ativo</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for curso in cursos %}
+            <tr>
+                <td>{{ curso.nome }}</td>
+                <td>{{ curso.codigo }}</td>
+                <td>{{ curso.duracao_meses }}</td>
+                <td>{% if curso.ativo %}Sim{% else %}Não{% endif %}</td>
+                <td>
+                    <a href="/cursos/editar/{{ curso.id }}/">Editar</a> |
+                    <a href="/cursos/excluir/{{ curso.id }}/" onclick="return confirm('Tem certeza que deseja excluir este curso?');">Excluir</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">Nenhum curso cadastrado.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

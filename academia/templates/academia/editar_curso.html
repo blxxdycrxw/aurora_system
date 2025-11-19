@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Editar Curso</title>
+</head>
+<body>
+    <h1>Editar Curso</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <label>Nome:</label><br>
+        <input name="nome" value="{{ curso.nome }}" required><br><br>
+
+        <label>Código:</label><br>
+        <input name="codigo" value="{{ curso.codigo }}" required><br><br>
+
+        <label>Duração (meses):</label><br>
+        <input name="duracao_meses" type="number" value="{{ curso.duracao_meses }}" required><br><br>
+
+        <label>Descrição:</label><br>
+        <textarea name="descricao">{{ curso.descricao }}</textarea><br><br>
+
+        <label>Ativo:</label>
+        <input name="ativo" type="checkbox" {% if curso.ativo %}checked{% endif %}><br><br>
+
+        <button type="submit">Salvar</button>
+    </form>
+
+    <br>
+    <a href="/cursos/">Voltar</a>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Novo Curso</title>
+</head>
+<body>
+    <h1>Criar Curso</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <label>Nome:</label><br>
+        <input name="nome" required><br><br>
+
+        <label>Código:</label><br>
+        <input name="codigo" required><br><br>
+
+        <label>Duração (meses):</label><br>
+        <input name="duracao_meses" type="number" required><br><br>
+
+        <label>Descrição:</label><br>
+        <textarea name="descricao"></textarea><br><br>
+
+        <label>Ativo:</label>
+        <input name="ativo" type="checkbox" checked><br><br>
+
+        <button type="submit">Salvar</button>
+    </form>
+
+    <br>
+    <a href="/cursos/">Voltar</a>
+</body>
+</html>
